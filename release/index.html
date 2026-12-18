@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101617"><meta name="description" content="KAEL: The Last Oath — zgodba in izvirna 2.5D fantazijska igra.">
+<title>KAEL — The Last Oath</title>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="wordmark" href="#home" aria-label="KAEL — The Last Oath">KAEL<span>THE LAST OATH</span></a>
+<nav aria-label="Navigation">
+<a href="#gameplay" data-i="gameplayNav">Gameplay</a><a href="#world" data-i="worldNav">Svet</a><a href="#story" data-i="story">Zgodba</a><a href="play/index.html" class="nav-play" data-i="play">Zaženi igro</a>
+<div class="language" aria-label="Language"><button type="button" lang="sl" data-lang="sl" aria-pressed="true">SL</button><button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
+</header>
+<main id="home">
+<section class="hero">
+<div class="hero-art" role="img" aria-label="Moonlit ruins of Eden"></div><div class="magic-mist" aria-hidden="true"></div><div class="hero-knight" aria-hidden="true"><img src="play/assets/v12base0.webp" alt=""></div><div class="embers" aria-hidden="true" id="embers"></div>
+<div class="hero-inner">
+<p class="eyebrow" data-i="genre">DARK FANTASY · 2.5D AKCIJSKA IGRA</p>
+<h1>KAEL<span>THE LAST OATH</span></h1>
+<p class="lead" data-i="tagline">Obljuba, ki je preživela kraljestvo.</p>
+<p class="intro" data-i="intro">Dva brata. Pozabljeno kraljestvo. Meč, katerega moč ima svojo ceno. Izsledi izgubljenega Kaena in odkrij resnico, skrito tisoč let.</p>
+<div class="actions"><a href="play/index.html" class="button primary"><span class="play-icon" aria-hidden="true">▶</span> <span data-i="play">Zaženi igro</span></a><a href="#gameplay" class="button secondary" data-i="watch">Poglej gameplay</a></div>
+<p class="meta" data-i="meta">9 poglavij · brez namestitve · igra v brskalniku</p>
+</div>
+</section>
+<div class="fact-band"><div><strong>9</strong><span data-i="chaptersLabel">poglavij</span></div><div><strong>13</strong><span data-i="areasLabel">območij</span></div><div><strong>3</strong><span data-i="bossLabel">glavni bossi</span></div><div><strong>4</strong><span data-i="stagesLabel">stopnje meča</span></div></div>
+<section id="gameplay" class="showcase">
+<div class="section-title split-title"><div><p class="eyebrow" data-i="footageKicker">DEJANSKI POSNETKI IZ IGRE</p><h2 data-i="footageTitle">Vstopi v svet Edena.</h2></div><p data-i="footageIntro">Od spokojne vasi do temačnih dvobojev. Oglej si, kako izgleda igra v gibanju.</p></div>
+<div class="video-layout">
+<div class="video-shell"><video id="gameVideo" controls playsinline preload="metadata" poster="media/journey.webp" src="media/journey.mp4" aria-label="KAEL gameplay footage"></video><div class="video-caption"><span id="clipName">Raziskovanje</span><span class="video-version">V1.9 · Gameplay preview</span></div></div>
+<div class="video-choices" id="videoChoices">
+<button type="button" class="clip active" data-clip="journey" aria-pressed="true"><img src="media/journey.webp" alt=""><span><strong data-i="clipJourney">Raziskovanje</strong><small data-i="clipJourneyDesc">Vrt in pobeg iz Ashforda</small></span><i>▶</i></button>
+<button type="button" class="clip" data-clip="hollow" aria-pressed="false"><img src="media/hollow.webp" alt=""><span><strong data-i="clipHollow">The Hollow</strong><small data-i="clipHollowDesc">Spopad pod mesečino</small></span><i>▶</i></button>
+<button type="button" class="clip" data-clip="combat" aria-pressed="false"><img src="media/combat.webp" alt=""><span><strong data-i="clipCombat">Preobrazba meča</strong><small data-i="clipCombatDesc">Od prve do tretje stopnje</small></span><i>▶</i></button>
+</div></div>
+</section>
+<section id="world" class="world-section showcase"><div class="section-title"><p class="eyebrow" data-i="worldKicker">OD VASI DO KRALJESTVA</p><h2 data-i="worldTitle">Dežele, ki skrivajo zgodbe.</h2><p data-i="worldIntro">Vsak kraj je del Kaelove poti. Razišči originalno umetnost iz igre.</p></div>
+<div class="world-gallery">
+<button class="world-card selected" type="button" data-place="0" aria-pressed="true"><img src="play/assets/village.webp" alt=""><span>Ashford</span></button>
+<button class="world-card" type="button" data-place="1" aria-pressed="false"><img src="play/assets/v18castle1.webp" alt=""><span data-i="placeEden">Ruševine Edena</span></button>
+<button class="world-card" type="button" data-place="2" aria-pressed="false"><img src="play/assets/v12crypt.webp" alt=""><span data-i="placeLibrary">Knjižnica</span></button>
+<button class="world-card" type="button" data-place="3" aria-pressed="false"><img src="play/assets/v12citadel.webp" alt=""><span data-i="placeCitadel">Citadela</span></button>
+</div>
+<div class="world-detail"><img id="placeImage" src="play/assets/village.webp" alt="Ashford"><div><p class="eyebrow" id="placeEra">ASHFORD</p><h3 id="placeTitle">Pred prisego.</h3><p id="placeBody">Vas, kjer se je vse začelo.</p></div></div>
+</section>
+<section class="showcase characters"><div class="section-title"><p class="eyebrow" data-i="characterKicker">KARAKTERJI</p><h2 data-i="characterTitle">Obrazi usode.</h2><p data-i="characterIntro">Pet likov. Ena starodavna prisega.</p></div>
+<div class="character-grid" id="characterGrid"></div></section>
+<dialog id="kaelJourney" class="journey-dialog" aria-labelledby="journeyTitle"><div class="journey-header"><div><p class="eyebrow" id="journeyKicker">KAEL · RAZVOJ LIKA</p><h2 id="journeyTitle">Od otroka do viteza</h2></div><button id="closeJourney" class="journey-close" aria-label="Zapri">×</button></div><div class="journey-content"><div class="journey-art"><img id="journeyHero" src="play/assets/kael0.webp" alt="Kael"></div><div class="journey-info"><p id="journeyAge" class="eyebrow"></p><h3 id="journeyName"></h3><p id="journeyDesc"></p><div id="journeyAbilities"></div></div></div><div id="journeyTabs" class="journey-tabs"></div></dialog>
+<section class="oath-section" id="oath"><div class="oath-art"><div class="oath-aura" aria-hidden="true"></div><img id="oathHero" src="play/assets/adult0_0.webp" alt="Kael and Oath"></div><div class="oath-info"><p class="eyebrow" data-i="oathKicker">THE OATH</p><h2 data-i="oathTitle">Vsaka moč ima svojo ceno.</h2><p data-i="oathIntro">Meč zbira duše in spreminja Kaelovo moč ter videz. Izberi stopnjo in spoznaj njegovo preobrazbo.</p>
+<div class="stage-tabs" id="stageTabs" aria-label="Sword stages"></div><h3 id="stageTitle"></h3><p id="stageBody"></p><div class="stage-meter" id="stageMeter" role="presentation"><i></i><i></i><i></i><i></i></div></div></section>
+<section class="story-section" id="story">
+<div class="section-title"><p class="eyebrow" data-i="chronicle">KRONIKA EDENA</p><h2 data-i="storyTitle">Zgodba o zadnji prisegi</h2><p data-i="storyIntro">Kaelova pot od otroštva do zadnje noči kraljestva.</p></div>
+<div class="story-feature">
+<img src="play/assets/v18castle1.webp" alt="The ancient gates of Eden" loading="lazy">
+<div><p class="eyebrow" data-i="prologue">PREDEN JE OBSTAJALA PRISEGA</p><h3 data-i="premiseTitle">Nekoč je imel dom.</h3><p data-i="premise">Kael je odraščal v Ashfordu, kjer ga je oče učil mečevanja. Ni si želel krone ali moči. Želel je le zaščititi svojo družino. Toda v eni sami noči je izgubil vse, kar je poznal.</p></div>
+</div>
+<details id="fullStory" class="chapters"><summary><span><strong data-i="full">Celotna zgodba</strong><small data-i="spoilers">Vseh devet poglavij · vsebuje razkritje konca</small></span><span class="chevron" aria-hidden="true">+</span></summary><div id="chapterList" class="chapter-list"></div></details>
+</section>
+<section id="game" class="game-section">
+<div class="game-image"><img src="play/assets/v18hollow.webp" alt="Vael faces The Hollow under the moon" loading="lazy"></div>
+<div class="game-info"><p class="eyebrow" data-i="gameKicker">IGRAJ KAEL</p><h2 data-i="gameTitle">Pot se začne s tabo.</h2><p data-i="gameDescription">Razišči svet, pomagaj prebivalcem, razvijaj meč Oath in se spopadi z nasprotniki. Tvoje odločitve imajo posledice.</p>
+<div class="controls"><div><kbd>A</kbd> <kbd>D</kbd><span data-i="move">Premikanje</span></div><div><kbd>Space</kbd><span data-i="jump">Skok</span></div><div><kbd>F</kbd> <kbd>G</kbd><span data-i="attack">Napad</span></div><div><kbd>Q</kbd><span data-i="guard">Obramba</span></div><div><kbd>Shift</kbd><span data-i="dash">Hiter premik</span></div><div><kbd>E</kbd><span data-i="interact">Interakcija</span></div><div><kbd>R</kbd><span data-i="energy">Energijski napad</span></div><div><kbd>S</kbd> <kbd>↓</kbd><span data-i="crouch">Počep / spust</span></div></div>
+<a href="play/index.html" class="button primary"><span class="play-icon" aria-hidden="true">▶</span> <span data-i="play">Zaženi igro</span></a><p class="meta" data-i="desktop">Priporočamo računalnik s tipkovnico. Igra je v angleščini.</p>
+</div>
+</section>
+</main>
+<footer><span class="wordmark">KAEL<span>THE LAST OATH</span></span><p data-i="footer">Izvirna fantazijska igra · C++ / WebAssembly / JavaScript</p><a href="#home" data-i="top">Na vrh</a></footer>
+</body></html>
