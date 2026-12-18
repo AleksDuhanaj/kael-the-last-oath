@@ -1,0 +1,53 @@
+name: Deploy KAEL to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble verified V2.0 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, pathlib, shutil, subprocess
+          from urllib.parse import quote
+          origin = "https://kael-the-last-oath.capablebud1.chatgpt.site/"
+          entries = [line.split("  ", 1) for line in pathlib.Path("kael-manifest.sha256").read_text().splitlines() if line.strip()]
+          def save(entry):
+              expected, name = entry
+              name = name.removeprefix("./")
+              path = pathlib.Path("dist") / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              local = pathlib.Path("release") / name
+              if local.is_file():
+                  shutil.copyfile(local, path)
+              else:
+                  subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "4", "--max-time", "120", origin + quote(name), "-o", str(path)], check=True)
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise RuntimeError("Asset digest mismatch: " + name)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              list(pool.map(save, entries))
+          print(f"Verified {len(entries)} release files.")
+          PY
+          touch dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deployment
